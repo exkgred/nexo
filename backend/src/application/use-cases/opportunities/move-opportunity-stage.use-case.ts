@@ -79,7 +79,14 @@ export class MoveOpportunityStageUseCase {
         aggregateId: current.id,
         correlationId,
         idempotencyKey: `proposta-${current.id}-${now.getTime()}`,
-        payload: { amount: current.amount, actorId: input.actorId },
+        payload: {
+          amount: current.amount,
+          actorId: input.actorId,
+          handoff: {
+            system: 'visto',
+            action: 'abrirProposta',
+          },
+        },
       });
     }
 

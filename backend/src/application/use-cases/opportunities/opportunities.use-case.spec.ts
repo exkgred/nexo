@@ -50,6 +50,11 @@ describe('opportunities use cases', () => {
     expect(events.items.map((item) => item.type)).toEqual(
       expect.arrayContaining(['EstagioAlterado', 'PropostaEnviada']),
     );
+    const sent = events.items.find((item) => item.type === 'PropostaEnviada');
+    expect(sent?.payload.handoff).toEqual({
+      system: 'visto',
+      action: 'abrirProposta',
+    });
   });
 
   it('ganho publica OportunidadeGanha com handoff VendaCore', async () => {

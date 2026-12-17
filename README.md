@@ -21,9 +21,10 @@ Fluxo contado no recrutamento:
 Discador / Chat
   → LeadCapturado
     → Qualificar (Nexo)
-      → PropostaEnviada
-        → OportunidadeGanha
-          → PedidoFaturado (VendaCore)
+      → PropostaEnviada (handoff Visto)
+        → cliente aceita no Visto
+          → OportunidadeGanha
+            → PedidoFaturado (VendaCore)
 ```
 
 ---

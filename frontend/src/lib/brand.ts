@@ -46,6 +46,7 @@ export const EVENT_LABEL: Record<EventType, string> = {
 
 export const APP_LABEL: Record<string, string> = {
   nexo: 'Nexo',
+  visto: 'Visto',
   discador: 'Discador',
   chat: 'Chat',
   vendacore: 'VendaCore',

@@ -123,7 +123,10 @@ function seed(): DemoState {
     event('LeadCapturado', 'discador', 'lead', 'lead-carla', 'lead-carla', hoursAgo(48), { name: 'Carla Mendes' }),
     event('LeadQualificado', 'nexo', 'lead', 'lead-carla', 'lead-carla', hoursAgo(40), { opportunityId: 'opp-acme' }),
     event('OportunidadeCriada', 'nexo', 'opportunity', 'opp-acme', 'lead-carla', hoursAgo(40), { amount: 18500 }),
-    event('PropostaEnviada', 'nexo', 'opportunity', 'opp-acme', 'lead-carla', hoursAgo(6), { amount: 18500 }),
+    event('PropostaEnviada', 'nexo', 'opportunity', 'opp-acme', 'lead-carla', hoursAgo(6), {
+      amount: 18500,
+      handoff: { system: 'visto', action: 'abrirProposta' },
+    }),
     event('LeadCapturado', 'chat', 'lead', 'lead-diego', 'lead-diego', hoursAgo(5), { name: 'Diego Costa' }),
     event('OportunidadeGanha', 'nexo', 'opportunity', 'opp-norte', 'lead-norte', hoursAgo(8), {
       amount: 42000,
@@ -515,7 +518,10 @@ export const demoAdapter: AxiosAdapter = async (config) => {
         aggregateType: 'opportunity',
         aggregateId: opportunity.id,
         correlationId,
-        payload: { amount: opportunity.amount },
+        payload: {
+          amount: opportunity.amount,
+          handoff: { system: 'visto', action: 'abrirProposta' },
+        },
       })
     }
     if (to === 'WON') {
